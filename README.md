@@ -35,7 +35,7 @@ python main.py
 
 | Key | Action |
 |-----|--------|
-| W A S D | Move, and navigate the menu |
+| W A S D or arrow keys | Move, and navigate the menu |
 | Enter or Space | Select |
 | P or Esc | Pause |
 | Q (while paused) | Back to the main menu |

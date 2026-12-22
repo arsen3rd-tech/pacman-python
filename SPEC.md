@@ -1,6 +1,6 @@
 # PacMan in Python: Specification
 
-> **Status:** v1.1, all milestones built · **Last updated:** 2026-12-22
+> **Status:** v1.2, all milestones built · **Last updated:** 2026-12-22
 > This file is the source of truth for what we are building. Update it after every code change (see `CLAUDE.md`).
 
 ## 1. Product
@@ -16,7 +16,7 @@ A graphical (GUI) recreation of the original **Pac-Man** arcade game, written en
 |----|------------|
 | C1 | Written fully in Python (no other languages for game logic) |
 | C2 | **Almost never use gradient colors.** Use flat, solid colors. A gradient needs the user's approval first |
-| C3 | Player controls: **W A S D** keys |
+| C3 | Player controls: **W A S D** keys, and the arrow keys in parallel |
 
 ## 3. Milestones
 
@@ -27,7 +27,7 @@ A graphical (GUI) recreation of the original **Pac-Man** arcade game, written en
 - [x] Creative visual style is allowed, but the proportions and layout stay faithful
 
 ### M2: Backend and game logic
-- [x] Movement with W/A/S/D
+- [x] Movement with W/A/S/D or the arrow keys
 - [x] Collision handling (walls, dots, ghosts)
 - [x] Scoring system, including extra points (bonus items)
 - [x] Game state handling (playing, lost life, game over)
@@ -47,7 +47,7 @@ The player picks **Easy**, **Normal** or **Hard** in the main menu. Normal is th
 | Blue-ghost time | 150% of Normal | arcade | 60% of Normal |
 
 Acceptance criteria:
-- [x] The menu has a DIFFICULTY row. Enter or D goes to the next one, A to the previous one
+- [x] The menu has a DIFFICULTY row. Enter, D or Right goes to the next one, A or Left to the previous one
 - [x] Normal gives exactly the same rules as before this feature, on every level
 - [x] Ghost speed changes apply when ghosts chase or scatter, not when they are blue, in the tunnel or returning home
 - [x] Each difficulty has its own high score
@@ -108,3 +108,4 @@ Acceptance criteria:
 | 2026-12-22 | Added tests for game rules, saving, menus and keys (55 in total) | M2, M3, M4 |
 | 2026-12-22 | Added README, screenshots, `.gitignore` and automatic tests for GitHub | none |
 | 2026-12-22 | Published to GitHub and updated the test workflow actions | none |
+| 2026-12-22 | Added arrow keys alongside W/A/S/D, in the game and the menu | M2, M3 |

@@ -14,7 +14,7 @@ import pygame  # noqa: E402
 
 from pacman import art, storage  # noqa: E402
 from pacman.app import App, ghost_mode  # noqa: E402
-from pacman.world import UP  # noqa: E402
+from pacman.world import DOWN, LEFT, RIGHT, UP  # noqa: E402
 
 DEFAULT = storage.Save({"easy": 0, "normal": 0, "hard": 0})
 
@@ -106,6 +106,25 @@ class AppTests(TempSave):
         self.press(pygame.K_p)
         self.app.update()
         self.assertLess(self.app.world.phase_left, before)
+
+    def test_arrow_keys_steer_like_wasd(self):
+        self.app.start_game()
+        for wasd, arrow, direction in ((pygame.K_w, pygame.K_UP, UP), (pygame.K_a, pygame.K_LEFT, LEFT),
+                                       (pygame.K_s, pygame.K_DOWN, DOWN), (pygame.K_d, pygame.K_RIGHT, RIGHT)):
+            for key in (wasd, arrow):
+                self.app.world.pac.wanted = None
+                self.press(key)
+                self.assertEqual(self.app.world.pac.wanted, direction)
+
+    def test_arrow_keys_work_in_the_menu(self):
+        self.press(pygame.K_DOWN)
+        self.assertEqual(self.app.choice, 1)
+        self.press(pygame.K_RIGHT)
+        self.assertEqual(self.app.difficulty, "hard")
+        self.press(pygame.K_LEFT)
+        self.assertEqual(self.app.difficulty, "normal")
+        self.press(pygame.K_UP)
+        self.assertEqual(self.app.choice, 0)
 
     def test_losing_focus_pauses(self):
         self.app.start_game()

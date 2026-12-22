@@ -11,7 +11,10 @@ from .world import DOWN, LEFT, RIGHT, UP, World
 WIDTH, HEIGHT = maze.COLS * TILE, 36 * TILE  # three rows above the maze, two below
 MAZE_TOP = 3 * TILE
 
-STEER = {pygame.K_w: UP, pygame.K_a: LEFT, pygame.K_s: DOWN, pygame.K_d: RIGHT}
+UP_KEYS, LEFT_KEYS = (pygame.K_w, pygame.K_UP), (pygame.K_a, pygame.K_LEFT)
+DOWN_KEYS, RIGHT_KEYS = (pygame.K_s, pygame.K_DOWN), (pygame.K_d, pygame.K_RIGHT)
+STEER = {key: direction for keys, direction in ((UP_KEYS, UP), (LEFT_KEYS, LEFT),
+         (DOWN_KEYS, DOWN), (RIGHT_KEYS, RIGHT)) for key in keys}
 CONFIRM = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
 MOUTH = (0, 20, 42, 20)
 
@@ -95,12 +98,12 @@ class App:
                 f"SOUND: {'ON' if self.audio.enabled else 'OFF'}", "QUIT"]
 
     def menu_key(self, key):
-        if key in (pygame.K_w, pygame.K_s):
-            self.choice = (self.choice + (1 if key == pygame.K_s else -1)) % 4
+        if key in UP_KEYS + DOWN_KEYS:
+            self.choice = (self.choice + (1 if key in DOWN_KEYS else -1)) % 4
             self.audio.play("select")
-        elif self.choice == 1 and (key in CONFIRM or key in (pygame.K_a, pygame.K_d)):
+        elif self.choice == 1 and (key in CONFIRM or key in LEFT_KEYS + RIGHT_KEYS):
             names = list(DIFFICULTIES)
-            step = -1 if key == pygame.K_a else 1
+            step = -1 if key in LEFT_KEYS else 1
             self.difficulty = names[(names.index(self.difficulty) + step) % len(names)]
             self.audio.play("select")
             self.save()
@@ -215,7 +218,7 @@ class App:
             self.sprite(art.fruit(name), x, y)
             draw_text(c, str(points), MUTED, (x, y + 34), 2)
 
-        draw_text(c, "W/A/S/D  MOVE     ENTER  SELECT     P  PAUSE", MUTED, (mid, HEIGHT - 50), 2)
+        draw_text(c, "WASD/ARROWS  MOVE    ENTER  SELECT    P  PAUSE", MUTED, (mid, HEIGHT - 50), 2)
 
     def draw_game(self):
         w, c = self.world, self.canvas
