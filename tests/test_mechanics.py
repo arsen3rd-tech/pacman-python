@@ -100,6 +100,39 @@ class MovementTests(unittest.TestCase):
             self.assertEqual(w.phase, "caught", f"ghost started at {26 + k * .05:.2f}")
 
 
+class RocketTests(unittest.TestCase):
+    def travelled(self, boost):
+        w = playing()
+        keep_only(w)
+        w.dots = {(1, 1)}
+        if boost:
+            w.boost()
+        run(w, .4)
+        return 13.5 - w.pac.x
+
+    def test_doubles_pac_speed(self):
+        self.assertAlmostEqual(self.travelled(True), 2 * self.travelled(False))
+
+    def test_lasts_ten_seconds_and_cannot_be_stacked(self):
+        w = playing()
+        keep_only(w)
+        w.boost()
+        run(w, 6)
+        w.boost()
+        run(w, 3.9)
+        self.assertGreater(w.boost_left, 0)
+        run(w, .2)
+        self.assertEqual(w.boost_left, 0)
+        w.boost()
+        self.assertEqual(w.boost_left, 10)
+
+    def test_ends_when_a_life_is_lost(self):
+        w = playing()
+        w.boost()
+        w.lose_life()
+        self.assertEqual(w.boost_left, 0)
+
+
 class GhostTargetTests(unittest.TestCase):
     def setUp(self):
         self.w = playing()

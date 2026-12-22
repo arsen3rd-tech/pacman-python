@@ -1,6 +1,6 @@
 # PacMan in Python: Specification
 
-> **Status:** v1.2, all milestones built · **Last updated:** 2026-12-22
+> **Status:** v1.3, all milestones built · **Last updated:** 2026-12-22
 > This file is the source of truth for what we are building. Update it after every code change (see `CLAUDE.md`).
 
 ## 1. Product
@@ -56,6 +56,14 @@ Acceptance criteria:
 - [x] The current difficulty is visible while playing
 - [x] Points, maze, fruit and extra life are the same on every difficulty
 
+### M5: Hidden rocket boost
+- [x] Pressing **R** during a game doubles Pac-Man's speed for 10 seconds
+- [x] Hidden: not mentioned on any game screen or in the README
+- [x] Ghost speed is unchanged
+- [x] Pressing R again during a boost does nothing; it can be used again afterwards, with no limit
+- [x] The boost ends when a life is lost or a level is cleared, and its timer stops while paused
+- [x] Points scored while boosted count toward the high score
+
 ## 4. Decisions
 
 - **Library:** pygame, installed in the project's own `.venv`.
@@ -109,3 +117,4 @@ Acceptance criteria:
 | 2026-12-22 | Added README, screenshots, `.gitignore` and automatic tests for GitHub | none |
 | 2026-12-22 | Published to GitHub and updated the test workflow actions | none |
 | 2026-12-22 | Added arrow keys alongside W/A/S/D, in the game and the menu | M2, M3 |
+| 2026-12-22 | Added the hidden rocket boost on the R key | M5 |

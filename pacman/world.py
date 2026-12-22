@@ -8,7 +8,7 @@ import math
 import random
 
 from . import maze
-from .rules import (DIFFICULTIES, DOT_POINTS, EXTRA_LIFE_AT, FPS, FRUIT_AT_DOTS,
+from .rules import (BOOST_SECONDS, BOOST_SPEED, DIFFICULTIES, DOT_POINTS, EXTRA_LIFE_AT, FPS, FRUIT_AT_DOTS,
                     FRUIT_SECONDS, FULL_SPEED, GHOST_POINTS, POWER_POINTS, level_rules)
 
 UP, LEFT, DOWN, RIGHT = (0, -1), (-1, 0), (0, 1), (1, 0)
@@ -134,6 +134,7 @@ class World:
         self.mode_index, self.mode_left = 0, self.rules.phases[0]
         self.fright_left = 0
         self.ghosts_in_row = 0
+        self.boost_left = 0
         self.fruit = None  # seconds left
         self.popup = None  # (text, x, y, seconds left)
         self.since_dot = 0
@@ -182,6 +183,7 @@ class World:
         self.check_ghosts()
 
     def update_timers(self, dt):
+        self.boost_left = max(0, self.boost_left - dt)
         if self.fright_left > 0:  # scatter/chase clock stops while ghosts are blue
             self.fright_left -= dt
             if self.fright_left <= 0:
@@ -207,6 +209,11 @@ class World:
     def steer(self, direction):
         self.pac.wanted = direction
 
+    def boost(self):
+        """Rocket: a short burst of speed. Does nothing while one is running."""
+        if not self.boost_left:
+            self.boost_left = BOOST_SECONDS
+
     def move_pac(self, dt):
         pac = self.pac
         if pac.pause_frames:
@@ -215,6 +222,8 @@ class World:
         if pac.wanted == opposite(pac.dir):
             pac.dir = pac.wanted
         speed = self.rules.pac_fright if self.fright_left > 0 else self.rules.pac
+        if self.boost_left:
+            speed *= BOOST_SPEED
         pac.moving = pac.travel(speed * FULL_SPEED * dt, pac.choose)
 
     def eat(self):

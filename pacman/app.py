@@ -125,6 +125,8 @@ class App:
             self.go_to_menu()
         elif key in (pygame.K_p, pygame.K_ESCAPE) or (self.paused and key in CONFIRM):
             self.set_paused(not self.paused)
+        elif key == pygame.K_r and not self.paused:
+            self.world.boost()
         elif key in STEER and not self.paused:
             self.world.steer(STEER[key])
 

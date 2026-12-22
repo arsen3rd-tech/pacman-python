@@ -126,6 +126,13 @@ class AppTests(TempSave):
         self.press(pygame.K_UP)
         self.assertEqual(self.app.choice, 0)
 
+    def test_r_starts_the_rocket_but_not_while_paused(self):
+        self.app.start_game()
+        self.press(pygame.K_p, pygame.K_r)
+        self.assertEqual(self.app.world.boost_left, 0)
+        self.press(pygame.K_p, pygame.K_r)
+        self.assertEqual(self.app.world.boost_left, 10)
+
     def test_losing_focus_pauses(self):
         self.app.start_game()
         self.app.handle(pygame.event.Event(pygame.WINDOWFOCUSLOST))

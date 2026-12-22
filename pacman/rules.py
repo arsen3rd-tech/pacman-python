@@ -23,6 +23,9 @@ DIFFICULTIES = {
     "hard": Difficulty(2, 1.05, .6),
 }
 
+BOOST_SECONDS = 10
+BOOST_SPEED = 2  # multiplies Pac-Man's speed
+
 FRUIT_AT_DOTS = (70, 170)
 FRUIT_SECONDS = 9.5
 FRUITS = (  # one per level; the last repeats forever
