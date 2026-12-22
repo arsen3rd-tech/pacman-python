@@ -107,3 +107,4 @@ Acceptance criteria:
 | 2026-12-22 | Fixed: `run.command` did not recover from an interrupted first install | M3 |
 | 2026-12-22 | Added tests for game rules, saving, menus and keys (55 in total) | M2, M3, M4 |
 | 2026-12-22 | Added README, screenshots, `.gitignore` and automatic tests for GitHub | none |
+| 2026-12-22 | Published to GitHub and updated the test workflow actions | none |
